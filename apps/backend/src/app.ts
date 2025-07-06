@@ -5,6 +5,7 @@ import prismaPlugin from './plugins/prisma'
 import authRoutes from './routes/auth.routes'
 import razorpayPlugin from './plugins/razorpay'
 import invoiceRoutes from './routes/invoice.routes'
+import scheduleRoutes from './routes/schedule.routes'
 
 const app = Fastify({
   logger: true
@@ -19,6 +20,7 @@ app.register(prismaPlugin)
 app.register(authRoutes, { prefix: '/api' })
 app.register(razorpayPlugin)
 app.register(invoiceRoutes, { prefix: '/api' })
+app.register(scheduleRoutes, { prefix: '/api' })
 
 app.get('/health', async (req, res) => {
   return { status: 'OK' }

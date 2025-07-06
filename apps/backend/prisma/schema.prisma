@@ -52,16 +52,17 @@ model Invoice {
   client  Client @relation(fields: [clientId], references: [id])
 }
 
-
-
 model Schedule {
-  id            String   @id @default(uuid())
-  userId        String
-  clientId      String
-  meetingDate   DateTime
-  meetingTime   String
-  googleEventId String?
-  status        String
+  id          String   @id @default(uuid())
+  userId      String
+  clientId    String
+  title       String
+  description String?
+  date        DateTime
+  startTime   String
+  endTime     String
+  status      String   @default("SCHEDULED")
+  createdAt   DateTime @default(now())
 
   user   User   @relation(fields: [userId], references: [id])
   client Client @relation(fields: [clientId], references: [id])

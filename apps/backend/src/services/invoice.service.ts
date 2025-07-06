@@ -7,14 +7,12 @@ export const createInvoice = async (
   amount: number,
   dueDate: Date
 ) => {
-  // Create Razorpay order
-  const order = await fastify.razorpay.orders.create({
-    amount: amount * 100, // in paise
+    const order = await fastify.razorpay.orders.create({
+    amount: amount * 100,
     currency: "INR",
-    payment_capture: 1,
+    payment_capture: true,
   });
 
-  // Store in DB
   const invoice = await fastify.prisma.invoice.create({
     data: {
       userId,
