@@ -3,6 +3,8 @@ import cors from '@fastify/cors'
 import jwt from '@fastify/jwt'
 import prismaPlugin from './plugins/prisma'
 import authRoutes from './routes/auth.routes'
+import razorpayPlugin from './plugins/razorpay'
+import invoiceRoutes from './routes/invoice.routes'
 
 const app = Fastify({
   logger: true
@@ -15,6 +17,8 @@ if (!process.env.JWT_SECRET) {
 app.register(jwt, { secret: process.env.JWT_SECRET as string })
 app.register(prismaPlugin)
 app.register(authRoutes, { prefix: '/api' })
+app.register(razorpayPlugin)
+app.register(invoiceRoutes, { prefix: '/api' })
 
 app.get('/health', async (req, res) => {
   return { status: 'OK' }
