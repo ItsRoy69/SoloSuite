@@ -1,0 +1,16 @@
+{
+  "name": "@solosuite/utils",
+  "version": "0.0.1",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "scripts": {
+    "build": "echo 'No build step needed for utils currently'",
+    "lint": "eslint . --ext .ts,.tsx",
+    "test": "echo 'Add tests here'"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}
