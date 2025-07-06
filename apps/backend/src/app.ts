@@ -9,7 +9,10 @@ const app = Fastify({
 })
 
 app.register(cors, { origin: true })
-app.register(jwt, { secret: process.env.JWT_SECRET })
+if (!process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET environment variable is not defined');
+}
+app.register(jwt, { secret: process.env.JWT_SECRET as string })
 app.register(prismaPlugin)
 app.register(authRoutes, { prefix: '/api' })
 
