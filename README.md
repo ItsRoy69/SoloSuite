@@ -43,6 +43,19 @@ For a full breakdown of the project structure, see the [Developer Setup Guide](.
 - **Prerequisites**: Node.js (v18+), pnpm, Redis, PostgreSQL
 - **Quick Start**: Install dependencies, set up environment variables, start Redis, and run backend/frontend.
 
+### 🚀 Development Commands
+
+```bash
+# Start all services (recommended)
+pnpm dev:clean
+
+# Or start normally
+pnpm dev
+
+# Kill stuck ports (if Ctrl+C doesn't work)
+pnpm kill-ports
+```
+
 See the [Developer Setup Guide](./DEVELOPER_SETUP.md) for step-by-step instructions, environment variable setup, and troubleshooting tips.
 
 ---
@@ -77,6 +90,21 @@ This project is licensed under the ISC License. See the [LICENSE](./LICENSE) fil
 
 ## 🙋 FAQ & Support
 
+### 🔧 Common Development Issues
+
+**Problem: Ports don't close after Ctrl+C**
+```bash
+# Solution 1: Use clean dev command
+pnpm dev:clean
+
+# Solution 2: Kill stuck ports manually
+pnpm kill-ports
+
+# Solution 3: Kill specific ports
+npx kill-port 5000 5173
+```
+
+**Other Issues:**
 - For troubleshooting, see the [Developer Setup Guide](./DEVELOPER_SETUP.md#-troubleshooting).
 - For product questions, see [Setup.md](./Setup.md).
 - For anything else, open an issue or contact the maintainer.

@@ -6,6 +6,8 @@
   "packageManager": "pnpm@9.7.0",
   "scripts": {
     "dev": "turbo run dev",
+    "dev:clean": "pnpm kill-ports && pnpm dev",
+    "kill-ports": "npx kill-port 5000 5173 3000",
     "build": "turbo run build",
     "lint": "turbo run lint"
   },
@@ -13,6 +15,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "kill-port": "^2.0.1",
     "turbo": "^2.5.4"
   },
   "dependencies": {
