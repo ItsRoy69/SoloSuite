@@ -1,0 +1,5 @@
+export { Features } from './Features'
+export { Comparison } from './Comparison'
+export { Pricing } from './Pricing'
+export { CTA } from './CTA'
+export { Footer } from './Footer'
