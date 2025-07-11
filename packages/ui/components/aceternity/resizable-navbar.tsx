@@ -24,7 +24,7 @@ export const ResizableNavbar: React.FC<ResizableNavbarProps> = ({
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+      "p-6 top-0 left-0 right-0 z-50 transition-all duration-300",
       "backdrop-blur-md bg-black/10 border-b border-white/10",
       className
     )}>

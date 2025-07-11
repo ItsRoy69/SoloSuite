@@ -1,8 +1,8 @@
 export const navigation = [
-  { name: "Features", href: "#features" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Features", link: "#features" },
+  { name: "Pricing", link: "#pricing" },
+  { name: "About", link: "#about" },
+  { name: "Contact", link: "#contact" },
 ]
 
 export const footerLinks = {
