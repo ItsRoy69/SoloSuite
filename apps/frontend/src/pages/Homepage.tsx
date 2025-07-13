@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
     Button,
     GlowingEffect
@@ -14,12 +15,14 @@ export const Homepage: React.FC = () => {
     )
 
     const ctaButton = (
-        <Button
-            variant="default"
-            className="bg-white text-black hover:bg-gray-100"
-        >
-            Get Started Free
-        </Button>
+        <Link to="/signup">
+            <Button
+                variant="default"
+                className="bg-white text-black hover:bg-gray-100"
+            >
+                Get Started Free
+            </Button>
+        </Link>
     )   
 
     return (
@@ -59,14 +62,14 @@ export const Homepage: React.FC = () => {
                     {/* CTA Buttons with Glowing Effect */}
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
                         <GlowingEffect disabled={false} className="inline-block">
-                            <button className="bg-white text-black hover:bg-gray-100 px-8 py-3 text-lg font-medium rounded-md transition-all duration-200">
+                            <Link to="/signup" className="bg-white text-black hover:bg-gray-100 px-8 py-3 text-lg font-medium rounded-md transition-all duration-200 inline-block">
                                 Start Free Trial
-                            </button>
+                            </Link>
                         </GlowingEffect>
 
-                        <button className="border border-white/20 text-white hover:bg-white/10 px-8 py-3 text-lg rounded-md transition-all duration-200">
-                            Watch Demo
-                        </button>
+                        <Link to="/login" className="border border-white/20 text-white hover:bg-white/10 px-8 py-3 text-lg rounded-md transition-all duration-200 inline-block">
+                            Sign In
+                        </Link>
                     </div>
                 </div>
 

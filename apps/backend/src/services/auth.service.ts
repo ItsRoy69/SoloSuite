@@ -19,3 +19,12 @@ export const login = async (fastify: FastifyInstance, email: string, password: s
   const token = fastify.jwt.sign({ id: user.id, email: user.email })
   return { user, token }
 }
+
+export const getMe = async (fastify: FastifyInstance, userId: string) => {
+  const user = await fastify.prisma.user.findUnique({ 
+    where: { id: userId },
+    select: { id: true, name: true, email: true, createdAt: true }
+  })
+  if (!user) throw new Error('User not found')
+  return user
+}

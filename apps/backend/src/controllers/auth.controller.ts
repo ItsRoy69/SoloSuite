@@ -1,5 +1,5 @@
 import { FastifyReply, FastifyRequest } from 'fastify'
-import { signup, login } from '../services/auth.service'
+import { signup, login, getMe } from '../services/auth.service'
 
 export const signupController = async (req: FastifyRequest, reply: FastifyReply) => {
   try {
@@ -18,5 +18,15 @@ export const loginController = async (req: FastifyRequest, reply: FastifyReply) 
     reply.send({ user, token })
   } catch (err: any) {
     reply.code(400).send({ error: err.message })
+  }
+}
+
+export const getMeController = async (req: FastifyRequest, reply: FastifyReply) => {
+  try {
+    const userId = (req.user as any).id
+    const user = await getMe(req.server, userId)
+    reply.send({ user })
+  } catch (err: any) {
+    reply.code(404).send({ error: 'User not found' })
   }
 }
