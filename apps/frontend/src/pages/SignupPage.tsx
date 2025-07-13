@@ -62,13 +62,13 @@ const SignupPage: React.FC = () => {
         <div className="text-center mb-12">
           <GlowingEffect disabled={false} proximity={100} spread={40} className="inline-block">
             <div className="relative">
-              <div className="text-4xl font-bold text-white mb-2 bg-gradient-to-r from-white via-emerald-200 to-white bg-clip-text text-transparent">
+              <div className="text-4xl font-bold text-white mb-2 bg-gradient-to-r from-white via-emerald-200 to-purple-200 bg-clip-text text-transparent">
                 SoloSuite
               </div>
               <div className="absolute -inset-1 bg-gradient-to-r from-emerald-400/20 via-blue-400/20 to-purple-400/20 rounded-lg blur opacity-30" />
             </div>
           </GlowingEffect>
-          <p className="text-white/60 text-sm mt-2">Join the future of freelancing</p>
+          <p className="text-white/60 text-sm mt-2">Join thousands of successful freelancers</p>
         </div>
 
         <GlowingEffect disabled={false} proximity={150} spread={60} className="inline-block w-full">
